@@ -91,3 +91,12 @@ def test_every_page_sends_the_strict_security_headers(client):
     policy = response.headers["Content-Security-Policy"]
     assert "script-src 'self'" in policy and "style-src 'self'" in policy and "frame-ancestors 'none'" in policy
     assert response.headers["X-Content-Type-Options"] == "nosniff"
+
+
+def test_the_logo_is_the_owners_file_with_no_background():
+    """static/icons/logo.svg is docs/logo/sticky-minutes-logo-v2.svg, and nothing fills its whole box."""
+    site = (ROOT / "static" / "icons" / "logo.svg").read_text(encoding="utf-8")
+    owners = (ROOT.parent / "docs" / "logo" / "sticky-minutes-logo-v2.svg").read_text(encoding="utf-8")
+    assert site == owners
+    view = re.search(r'viewBox="([\d.\s-]+)"', site).group(1).split()
+    assert f'x="{view[0]}" y="{view[1]}"' not in site  # no rectangle laid over the whole picture
