@@ -1,4 +1,4 @@
-"""Draw the app's PNG icons from stickyminutes/static/icons/logo.svg (the two sticky notes).
+"""Draw the app's PNG icons from stickyminutes/static/icons/logo.svg (the owner's logo, docs/logo/).
 
 Playwright isn't in this project's .venv; borrow the one in expense_tracker:
 

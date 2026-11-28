@@ -1,14 +1,11 @@
 {# Line icons, drawn here so no icon font or outside file is needed. #}
 
-{# The app's mark: two sticky notes, a blue one behind a yellow one with three written lines
-   and a turned-up corner. static/icons/logo.svg is the same picture (docs/make_icons.py). #}
+{# The app's mark: the owner's logo (docs/logo/sticky-minutes-logo-v2.svg), a yellow checklist note
+   with a tape strip and a green tick, tilted over a blue note, with a soft shadow and no background.
+   static/icons/logo.svg is the same file; docs/make_icons.py draws the PNG icons from it.
+   It is an <img>, not inline SVG: the file has gradient ids, and two copies on a page would share them. #}
 {% macro logo(size=34) %}
-  <svg class="logo-mark" width="{{ size }}" height="{{ size }}" viewBox="0 0 64 64" aria-hidden="true">
-    <rect x="16" y="6" width="40" height="40" rx="4" transform="rotate(8 36 26)" fill="#8ec5f0"></rect>
-    <path d="M8 16h38a4 4 0 0 1 4 4v22l-12 12H12a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z" fill="#ffd95a"></path>
-    <path d="M38 54V46a4 4 0 0 1 4-4h8z" fill="#e8b92e"></path>
-    <path d="M16 27h26M16 34h22M16 41h14" stroke="#5b4a1c" stroke-width="3" stroke-linecap="round"></path>
-  </svg>
+  <img class="logo-mark" src="{{ url_for('static', filename='icons/logo.svg') }}" width="{{ size }}" height="{{ size }}" alt="">
 {% endmacro %}
 
 {% macro icon(name, size=18) %}
