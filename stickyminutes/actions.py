@@ -27,19 +27,24 @@ def base_query(workspace):
             .where(Meeting.workspace_id == workspace.id, Item.kind == "action", Item.review != "rejected"))
 
 
+def for_owner(query, owner):
+    """Only one person's items ("-": nobody's)."""
+    if owner == "-":
+        return query.where(Item.owner.is_(None))
+    if owner:
+        return query.where(Item.owner == owner)
+    return query
+
+
 def listing(s, workspace, tab="open", owner=None):
     today = local_today(workspace.time_zone)
-    query = base_query(workspace)
+    query = for_owner(base_query(workspace), owner)
     if tab == "open":
         query = query.where(Item.status == "open")
     elif tab == "overdue":
         query = query.where(Item.status == "open", Item.due_date < today)
     elif tab == "done":
         query = query.where(Item.status == "done")
-    if owner == "-":
-        query = query.where(Item.owner.is_(None))
-    elif owner:
-        query = query.where(Item.owner == owner)
     if tab == "done":
         query = query.order_by(Item.done_at.desc(), Item.id.desc())
     else:
@@ -49,9 +54,10 @@ def listing(s, workspace, tab="open", owner=None):
     return s.execute(query).all()
 
 
-def counts(s, workspace):
+def counts(s, workspace, owner=None):
+    """How many items each tab has, for the chosen owner (the numbers follow the filter)."""
     today = local_today(workspace.time_zone)
-    rows = s.execute(base_query(workspace).with_only_columns(Item.status, Item.due_date)).all()
+    rows = s.execute(for_owner(base_query(workspace), owner).with_only_columns(Item.status, Item.due_date)).all()
     found = {"open": 0, "overdue": 0, "done": 0, "all": len(rows)}
     for status, due in rows:
         found[status] = found.get(status, 0) + 1

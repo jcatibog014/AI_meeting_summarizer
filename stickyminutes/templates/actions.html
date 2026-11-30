@@ -4,8 +4,10 @@
 {% block title %}Action Items - {{ APP_NAME }}{% endblock %}
 {% block content %}
   {{ page_head('Action Items') }}
-  <div class="tabs-row">
-    <nav aria-label="Which action items">
+  {# The tabs and the owner filter share ONE line, on phones too (the owner's request, PR #3):
+     the filter is a small dropdown button; on a phone it shows only its icon. #}
+  <div class="tabs-row actions-bar">
+    <nav aria-label="Which action items" class="tabs-nav">
       <ul class="tabs">
         {% for key, label in tabs %}
           <li><a href="{{ url_for('actions.index', tab=key, owner=owner) }}"{% if key == tab %} aria-current="page"{% endif %}>{{ label }} <span class="tab-count">{{ counts.get(key, 0) }}</span></a></li>
@@ -13,17 +15,22 @@
       </ul>
     </nav>
     {% if owners %}
-      <form method="get" class="owner-filter">
-        <input type="hidden" name="tab" value="{{ tab }}">
-        <label><span class="visually-hidden">Owner</span>
-          <select name="owner" data-auto-submit>
-            <option value="">Everyone</option>
-            {% for name in owners %}<option value="{{ name }}"{% if owner == name %} selected{% endif %}>{{ name }}</option>{% endfor %}
-            <option value="-"{% if owner == '-' %} selected{% endif %}>Unassigned</option>
-          </select>
-        </label>
-        <button class="button button-quiet" type="submit" data-auto-submit-button>Show</button>
-      </form>
+      {% set showing = 'Unassigned' if owner == '-' else (owner or 'Everyone') %}
+      <details class="filter-menu" data-popover>
+        <summary class="filter-button{% if owner %} is-active{% endif %}" aria-label="Owner: {{ showing }}" title="Owner: {{ showing }}">
+          {{ icon('filter', 16) }}<span class="filter-label">{{ showing }}</span>
+        </summary>
+        <div class="filter-panel">
+          <p class="filter-title">Owner</p>
+          <ul>
+            <li><a href="{{ url_for('actions.index', tab=tab) }}"{% if not owner %} aria-current="true"{% endif %}>Everyone{% if not owner %} {{ icon('check', 15) }}{% endif %}</a></li>
+            {% for name in owners %}
+              <li><a href="{{ url_for('actions.index', tab=tab, owner=name) }}"{% if owner == name %} aria-current="true"{% endif %}>{{ name }}{% if owner == name %} {{ icon('check', 15) }}{% endif %}</a></li>
+            {% endfor %}
+            <li><a href="{{ url_for('actions.index', tab=tab, owner='-') }}"{% if owner == '-' %} aria-current="true"{% endif %}>Unassigned{% if owner == '-' %} {{ icon('check', 15) }}{% endif %}</a></li>
+          </ul>
+        </div>
+      </details>
     {% endif %}
   </div>
 
@@ -57,8 +64,8 @@
       {% endfor %}
     </ul>
   {% else %}
-    {% call empty('Nothing Here' if counts['all'] else 'No Action Items Yet',
-                  'No action items match.' if counts['all'] else 'When a meeting is summarized, its action items gather here, from every meeting.') %}{% endcall %}
+    {% call empty('Nothing Here' if any_at_all else 'No Action Items Yet',
+                  'No action items match.' if any_at_all else 'When a meeting is summarized, its action items gather here, from every meeting.') %}{% endcall %}
   {% endif %}
 
   <section class="card calendar-card" id="calendar">
