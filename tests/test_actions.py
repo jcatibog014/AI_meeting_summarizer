@@ -1,5 +1,6 @@
 """The Action Tracker: every action item, its tabs and filters, Mark done, and the calendar feed."""
 from datetime import date, timedelta
+from pathlib import Path
 
 from sqlalchemy import select
 
@@ -43,7 +44,22 @@ def test_owner_filter_and_unassigned(app, owner):
     two_meetings(app, client)
     page = words(client.get("/actions?owner=Ana Reyes"))
     assert "Book the photographer" in page and "Send the final label files" not in page
+    assert "Open 2" in page and "All 2" in page  # the tab numbers follow the filter
     assert "No action items match." in words(client.get("/actions?owner=-"))
+
+
+def test_the_tabs_and_the_filter_share_one_bar(app, owner):
+    """The owner's request (PR #3): on a phone too, the tabs and the filter are one line."""
+    client, _ = owner
+    two_meetings(app, client)
+    page = text(client.get("/actions?tab=done&owner=Ben Cruz"))
+    bar = page.split('<div class="tabs-row actions-bar">')[1].split("</details>")[0]
+    assert 'class="tabs"' in bar and 'class="filter-menu" data-popover' in bar
+    assert 'aria-label="Owner: Ben Cruz"' in bar and "filter-button is-active" in bar
+    # Choosing a person keeps the tab; Everyone drops the person.
+    assert 'href="/actions?tab=done&owner=Ana+Reyes"' in bar and 'href="/actions?tab=done"' in bar
+    css = (Path(__file__).parent.parent / "stickyminutes" / "static" / "style.css").read_text(encoding="utf-8")
+    assert ".actions-bar { flex-wrap: nowrap;" in css and ".actions-bar .tabs { flex-wrap: nowrap;" in css
 
 
 def test_mark_done_and_open_again(app, owner):

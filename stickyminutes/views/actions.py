@@ -24,9 +24,12 @@ def index():
         tab = "open"
     owner = request.args.get("owner") or None
     rows = actions.listing(s, g.workspace, tab, owner)
+    counts = actions.counts(s, g.workspace, owner)
+    # Does the workspace have ANY action item? (The empty page says "none yet" or "none match".)
+    any_at_all = (actions.counts(s, g.workspace) if owner else counts)["all"] > 0
     feed_url = url_for("actions.feed", token=actions.feed_token(g.workspace), _external=True)
     return render_template("actions.html", rows=rows, tab=tab, owner=owner, tabs=actions.TABS,
-                           counts=actions.counts(s, g.workspace), owners=actions.owners(s, g.workspace),
+                           counts=counts, any_at_all=any_at_all, owners=actions.owners(s, g.workspace),
                            today=local_today(g.workspace.time_zone), feed_url=feed_url)
 
 

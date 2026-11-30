@@ -516,8 +516,33 @@ table.table { width: 100%; border-collapse: collapse; }
 /* ---------- Action Items ---------- */
 .tabs-row { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem; }
 .tabs-row .tabs { margin: 0; }
-.owner-filter { display: flex; gap: .5rem; align-items: center; }
-.owner-filter select { min-width: 12rem; }
+/* The Action Items bar: the tabs and the owner filter on ONE line, on phones too. */
+.actions-bar { flex-wrap: nowrap; align-items: center; }
+.actions-bar .tabs-nav { min-width: 0; }
+.filter-menu { position: relative; flex: none; margin-left: auto; }
+.filter-button { list-style: none; display: inline-flex; align-items: center; gap: .4rem; min-height: 2.25rem; padding: 0 .9rem;
+                 border-radius: 999px; border: 1px solid var(--control-border); background: var(--surface); color: var(--ink);
+                 font-weight: 600; cursor: pointer; white-space: nowrap; }
+.filter-button::-webkit-details-marker { display: none; }
+.filter-button:hover { border-color: var(--ink); }
+.filter-button.is-active { border-color: var(--accent); background: var(--accent-soft); color: var(--link); }
+.filter-panel { position: absolute; right: 0; top: calc(100% + .4rem); z-index: 30; min-width: 13rem; max-width: calc(100vw - 2rem);
+                background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: var(--shadow); padding: .4rem; }
+.filter-title { margin: .2rem .6rem .3rem; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.filter-panel ul { list-style: none; margin: 0; padding: 0; }
+.filter-panel a { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .5rem .6rem; border-radius: 4px;
+                  color: var(--ink); text-decoration: none; }
+.filter-panel a:hover { background: var(--surface-2); }
+.filter-panel a[aria-current] { font-weight: 700; color: var(--link); }
+@media (max-width: 40rem) {
+  .actions-bar { gap: .5rem; }
+  .actions-bar .tabs { flex-wrap: nowrap; gap: .3rem; }
+  .actions-bar .tabs a { min-height: 2.25rem; padding: 0 .6rem; font-size: .875rem; gap: .25rem; }
+  .filter-button { width: 2.25rem; padding: 0; justify-content: center; }
+  .filter-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+/* The smallest phones: the numbers go, so the line still fits. */
+@media (max-width: 22.5rem) { .actions-bar .tab-count { display: none; } }
 .action-list { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: .6rem; max-width: 70rem; }
 .action-row { display: flex; gap: .85rem; align-items: flex-start; background: var(--surface); border: 1px solid var(--rule);
               border-left: 6px solid var(--note-edge-yellow); border-radius: var(--radius); padding: .75rem .9rem; box-shadow: var(--shadow); }
