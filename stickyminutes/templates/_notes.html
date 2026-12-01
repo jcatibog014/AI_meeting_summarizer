@@ -1,5 +1,6 @@
 {# The notes board on a meeting's page: the overview, then four columns of sticky notes. #}
 {% from "_icons.html" import icon %}
+{% from "_macros.html" import csrf %}
 {% from "_note.html" import note with context %}
 {% if meeting.status in ('queued', 'running') %}
   <section class="card working" data-status-url="{{ url_for('summaries.status', meeting_id=meeting.id) }}" aria-live="polite">
@@ -59,4 +60,34 @@
       </section>
     {% endfor %}
   </div>
+
+  {# The end of checking: one button under the notes (the owner's idea, PR #5). It marks the meeting
+     Reviewed and opens the finished summary. Action items stay open until each task is done. #}
+  {% if all_items and meeting.status not in ('queued', 'running') %}
+    {% set left = all_items|length - checked %}
+    <section class="card finish-card{% if meeting.reviewed_at %} is-reviewed{% endif %}" id="finish-review" aria-labelledby="finish-title">
+      <div class="finish-text">
+        {% if meeting.reviewed_at %}
+          <h2 id="finish-title">{{ icon('check') }} Review Finished</h2>
+          <p>Every note was checked {{ meeting.reviewed_at|when }}. The action items stay on Action Items until each task is done.</p>
+        {% elif left %}
+          <h2 id="finish-title">Finish the Review</h2>
+          <p>{{ plural(left, 'note') }} left to check. Accept, reject or edit {{ 'it' if left == 1 else 'each one' }}, then finish here.</p>
+        {% else %}
+          <h2 id="finish-title">Every Note Is Checked</h2>
+          <p>Finish the review to mark the meeting Reviewed and see its finished summary. The action items stay on Action Items until each task is done.</p>
+        {% endif %}
+      </div>
+      <div class="finish-actions">
+        {% if meeting.reviewed_at %}
+          <a class="button" href="{{ url_for('review.summary', meeting_id=meeting.id) }}">{{ icon('file') }} Finished summary</a>
+        {% else %}
+          <form method="post" action="{{ url_for('review.finish', meeting_id=meeting.id) }}">
+            {{ csrf() }}
+            <button class="button" type="submit"{% if left %} disabled{% endif %}>{{ icon('check') }} Finish review</button>
+          </form>
+        {% endif %}
+      </div>
+    </section>
+  {% endif %}
 {% endif %}

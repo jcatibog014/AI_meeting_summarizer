@@ -20,7 +20,7 @@ Open the app and click **Try the demo**. You are Lea, who runs the meetings at K
 | Summary | One click: Claude writes the summary, key points, decisions, action items and open questions. |
 | Checks | The app checks the answer in three layers: the shape, the rules, and the transcript. If something is wrong, it sends the problems back to Claude to fix (at most 3 tries). |
 | Proof | Every note shows its line numbers. Click one and the transcript line lights up. A tick means the quote was found; a red mark means it wasn't. |
-| Review | Accept, reject or edit each note. You see how many notes you have checked. |
+| Review | Accept, reject or edit each note. You see how many notes you have checked. Then press Finish review: the meeting is Reviewed, and its finished summary opens. |
 | Action Items | All action items from all meetings in one list: owner, due date, priority, overdue. Tick one when it is done. |
 | Calendar | A private calendar link: the due dates show in Google Calendar, Outlook or Apple Calendar. |
 | Export | Download Word or Markdown, print or save as PDF, or copy the minutes into an email. |
@@ -54,6 +54,16 @@ Here one quote was never found, even after the fixes. The note keeps a flag, so 
 You can edit any note. The proof is beside the form.
 
 ![Editing a note](docs/screenshots/edit-note.png)
+
+### Finish the Review
+
+When every note is accepted, rejected or edited, press **Finish review** under the notes. The meeting gets a green **Reviewed** tag. Its action items stay on Action Items until each task is done.
+
+![The Finish review card under the notes](docs/screenshots/finish-review.png)
+
+Finish review opens the **Finished Summary**: the clean minutes (rejected notes left out), with Export and Share beside them. The **Finished summary** button at the top of every summarized meeting opens it too.
+
+![The finished summary page](docs/screenshots/summary.png)
 
 ### A New Meeting
 

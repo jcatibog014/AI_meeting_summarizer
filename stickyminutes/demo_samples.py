@@ -187,7 +187,7 @@ Lea Ramos: Good question. Let's ask Maria's accountant before we launch.
     },
     {
         "key": "retro", "title": "October Retro", "days_ago": 12, "kind": "srt", "source_name": "october-retro.srt",
-        "seconds": 29.3, "accept": "all", "done": [0, 1],
+        "seconds": 29.3, "accept": "all", "done": [0, 1], "reviewed": True,
         "transcript": """1
 00:00:01,000 --> 00:00:04,000
 Maria Santos: Let's start with what went well in October.
@@ -379,6 +379,8 @@ def add_meeting(s, app, workspace, spec, moment):
         course.text, course.edited, course.review = "Finish the online course on the new email tool", True, "accepted"
     if spec.get("share"):
         exports.turn_sharing(meeting, True)
+    if spec.get("reviewed"):
+        meeting.reviewed_at = when + timedelta(hours=3)  # every note checked, then "Finish review"
     return meeting
 
 

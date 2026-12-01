@@ -41,7 +41,7 @@ def test_every_page_of_the_demo_shows_an_example(app, demo):
     for meeting in meetings:
         page = words(client.get(f"/meetings/{meeting.id}"))
         assert "Key Points" in page and "Sample notes, written for the demo" in page, meeting.title
-        for extra in ("export.md", "print", "email"):
+        for extra in ("export.md", "print", "email", "summary"):
             assert client.get(f"/meetings/{meeting.id}/{extra}").status_code == 200
     with app.app_context():
         s = db.session()
@@ -69,6 +69,7 @@ def test_the_samples_show_each_state(app, demo):
         assert s.scalar(select(func.count()).select_from(Item).join(Meeting).where(Meeting.workspace_id == workspace_id, Item.edited.is_(True))) == 1
         assert s.scalar(select(func.count()).select_from(Item).join(Meeting).where(Meeting.workspace_id == workspace_id, Item.status == "done")) == 3
         assert by_title["Wholesale Call with Café Rosa"].share_nonce is not None
+        assert [t for t, m in by_title.items() if m.reviewed_at] == ["October Retro"]  # a finished review
         tests = s.scalars(select(EvalRun).where(EvalRun.workspace_id == workspace_id).order_by(EvalRun.id)).all()
         assert [(t.prompt_version, t.sample) for t in tests] == [("v1", True), ("v2", True)]
         assert tests[0].summary["made_up"] == 1 and tests[1].summary["made_up"] == 0

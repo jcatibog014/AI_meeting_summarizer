@@ -235,7 +235,8 @@ code, .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; f
 :root[data-theme="dark"] .button-danger { color: #2a0d0a; }
 .button-small { min-height: 2rem; padding: 0 .7rem; font-size: .875rem; }
 .button-block { width: 100%; }
-.button[disabled], .button[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+/* A button that can't be used yet is plainly grey, not a faded colour that still looks clickable. */
+.button[disabled], .button[aria-disabled="true"] { background: var(--surface-2); border-color: var(--rule); color: var(--muted); cursor: not-allowed; }
 .button[data-watch-changes].is-idle { background: var(--surface-2); border-color: var(--rule); color: var(--muted); }
 .link-button { background: none; border: 0; padding: 0; font: inherit; color: var(--link); text-decoration: underline; cursor: pointer; }
 .link-button.danger { color: var(--danger); }
@@ -634,3 +635,15 @@ table.table { width: 100%; border-collapse: collapse; }
 meter { width: 4rem; height: .6rem; vertical-align: middle; }
 .compare-card h2 { margin-bottom: .75rem; }
 .table tfoot th, .table tfoot td { border-top: 2px solid var(--rule); border-bottom: 0; font-weight: 700; }
+
+/* ---------- Finish review (under the notes) and the finished summary page ---------- */
+.finish-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem;
+               margin: -.5rem 0 2rem; border-left: 6px solid var(--accent); }
+.finish-card.is-reviewed { border-left-color: var(--ok); }
+.finish-card h2 { display: flex; align-items: center; gap: .45rem; margin: 0 0 .25rem; }
+.finish-card.is-reviewed h2 svg { color: var(--ok); }
+.finish-card p { margin: 0; color: var(--muted); }
+.finish-text { flex: 1 1 24rem; }
+.finish-actions { flex: none; }
+.finish-actions form { margin: 0; }
+.summary-layout .minutes { min-width: 0; }

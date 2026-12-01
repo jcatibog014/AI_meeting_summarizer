@@ -306,5 +306,6 @@ def save_notes(s, meeting, run, notes, problems, found=None):
                 item.owner, item.due_phrase, item.due_date, item.priority = entry.owner, entry.due_phrase, entry.due_date, entry.priority
             s.add(item)
     meeting.overview = notes.overview
+    meeting.reviewed_at = None  # new notes: nobody has checked these yet
     if not meeting.title_from_user:
         meeting.title = notes.title[:meetings.TITLE_MAX]

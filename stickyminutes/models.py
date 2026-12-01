@@ -99,6 +99,9 @@ class Meeting(Base):
     # The read-only share link (exports.py): None = off. Turning it on again makes a new number,
     # so an old link never comes back to life.
     share_nonce: Mapped[int | None] = mapped_column(Integer)
+    # When someone pressed "Finish review" (every note accepted, rejected or edited). None = not yet.
+    # Running the summary again, or putting a note back to unchecked, clears it.
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
 
