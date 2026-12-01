@@ -19,9 +19,9 @@ def open_actions(workspace):
 @login_required
 def index():
     s = db.session()
-    tab = request.args.get("tab", "open")
+    tab = request.args.get("tab", actions.DEFAULT_TAB)
     if tab not in dict(actions.TABS):
-        tab = "open"
+        tab = actions.DEFAULT_TAB
     owner = request.args.get("owner") or None
     rows = actions.listing(s, g.workspace, tab, owner)
     counts = actions.counts(s, g.workspace, owner)

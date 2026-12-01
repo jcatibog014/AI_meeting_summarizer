@@ -159,3 +159,24 @@ def test_the_list_fills_the_page_width():
     for selector in (".action-list {", ".calendar-card {"):
         for rule in re.findall(re.escape(selector) + r"[^}]*\}", css):
             assert "max-width" not in rule, rule
+
+
+def test_the_tabs_are_all_open_overdue_done_and_the_page_opens_on_all(app, owner):
+    """The owner's order (PR #6)."""
+    client, _ = owner
+    two_meetings(app, client)
+    page = text(client.get("/actions"))
+    tab_list = page.split('<ul class="tabs">')[1].split("</ul>")[0]
+    tabs = re.findall(r'href="/actions\?tab=(\w+)', tab_list)
+    assert tabs == ["all", "open", "overdue", "done"]
+    assert 'href="/actions?tab=all" aria-current="page"' in page
+
+
+def test_all_lists_what_is_still_to_do_before_what_is_done(app, owner):
+    client, _ = owner
+    two_meetings(app, client)
+    last = action_ids(app)[-1]  # due 25 Nov: the soonest, so it was first in the list
+    post(client, f"/items/{last}/done", {"done": "1"})
+    page = text(client.get("/actions?tab=all"))
+    rows = re.findall(r'class="action-row( is-done)?', page)
+    assert rows == ["", "", "", " is-done"]

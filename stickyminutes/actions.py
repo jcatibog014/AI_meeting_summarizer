@@ -18,7 +18,10 @@ from . import tokens
 from .dates import local_today, utcnow
 from .models import Item, Meeting
 
-TABS = (("open", "Open"), ("overdue", "Overdue"), ("done", "Done"), ("all", "All"))
+# In this order on the page (the owner's choice, PR #6): All first, then by state, finished ones last.
+# The page opens on the first one.
+TABS = (("all", "All"), ("open", "Open"), ("overdue", "Overdue"), ("done", "Done"))
+DEFAULT_TAB = TABS[0][0]
 FEED_PURPOSE = "calendar"
 
 
@@ -48,9 +51,9 @@ def listing(s, workspace, tab="open", owner=None):
     if tab == "done":
         query = query.order_by(Item.done_at.desc(), Item.id.desc())
     else:
-        # Soonest first; no due date last; then the newest meeting.
-        query = query.order_by(case((Item.due_date.is_(None), 1), else_=0), Item.due_date,
-                               Meeting.meeting_date.desc(), Item.position)
+        # Still to do before done (in All); soonest due first; no due date last; then the newest meeting.
+        query = query.order_by(case((Item.status == "done", 1), else_=0), case((Item.due_date.is_(None), 1), else_=0),
+                               Item.due_date, Meeting.meeting_date.desc(), Item.position)
     return s.execute(query).all()
 
 
