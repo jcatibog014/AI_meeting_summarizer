@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_macros.html" import page_head %}
+{% from "_minutes.html" import minutes %}
+{% from "_icons.html" import icon %}
+{% block title %}Summary: {{ meeting.title }} - {{ APP_NAME }}{% endblock %}
+{% block content %}
+  {% call page_head('Finished Summary', back=url_for('meetings.show', meeting_id=meeting.id), back_label=meeting.title) %}
+    <a class="button button-quiet" href="{{ url_for('meetings.show', meeting_id=meeting.id) }}">{{ icon('pencil') }} Check notes</a>
+  {% endcall %}
+  <p class="meeting-facts">
+    {% if meeting.reviewed_at %}
+      <span class="pill pill-ok">{{ icon('check', 14) }} Reviewed</span><span>{{ meeting.reviewed_at|when }}</span>
+    {% else %}
+      <span class="pill pill-warn">Not reviewed yet</span>
+      <span>{{ plural(left, 'note') }} left to check{% if left %}: <a href="{{ url_for('meetings.show', meeting_id=meeting.id, _anchor='finish-review') }}">check them</a>{% endif %}</span>
+    {% endif %}
+  </p>
+  <div class="meeting-layout summary-layout">
+    {{ minutes(meeting, items, sections, lines_label, due_words) }}
+    <aside class="meeting-side">
+      {% include "_export_side.html" %}
+      <section class="card">
+        <h2>Action Items</h2>
+        <p class="muted">This meeting's action items stay on Action Items until each task is done. Tick them there when the work is finished.</p>
+        <a class="button button-quiet" href="{{ url_for('actions.index') }}">{{ icon('actions') }} Go to Action Items</a>
+      </section>
+    </aside>
+  </div>
+{% endblock %}

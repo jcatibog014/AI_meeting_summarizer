@@ -21,6 +21,8 @@ STATUS = {
 
 @bp.app_template_global()
 def meeting_status(meeting):
+    if meeting.reviewed_at is not None and meeting.status in ("ready", "needs_review"):
+        return ("Reviewed", "pill-ok")
     return STATUS.get(meeting.status, STATUS["new"])
 
 

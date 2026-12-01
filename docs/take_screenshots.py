@@ -77,6 +77,15 @@ def main():
         page.locator(".lines li.is-lit").scroll_into_view_if_needed()
         shot(page, "transcript-line")
 
+        # Finish review: the card under the notes, then the finished summary it opens.
+        open_meeting(page, "October Retro")
+        page.locator("#finish-review").scroll_into_view_if_needed()
+        page.evaluate("window.scrollBy(0, 200)")
+        shot(page, "finish-review")
+        page.click("#finish-review >> text=Finished summary")
+        page.wait_for_load_state("networkidle")
+        shot(page, "summary")
+
         open_meeting(page, "Sprint Planning: Loyalty Points")
         shot(page, "needs-review")
         page.locator(".note.is-flagged a[aria-label='Edit']").click()

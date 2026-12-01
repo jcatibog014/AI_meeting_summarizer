@@ -3,7 +3,11 @@
 {% from "_icons.html" import icon %}
 {% block title %}{{ meeting.title }} - {{ APP_NAME }}{% endblock %}
 {% block content %}
-  {{ page_head(meeting.title, back=url_for('meetings.index'), back_label='Meetings') }}
+  {% call page_head(meeting.title, back=url_for('meetings.index'), back_label='Meetings') %}
+    {% if meeting.overview and meeting.status not in ('queued', 'running') %}
+      <a class="button button-quiet" href="{{ url_for('review.summary', meeting_id=meeting.id) }}">{{ icon('file') }} Finished summary</a>
+    {% endif %}
+  {% endcall %}
   {% set words, style = meeting_status(meeting) %}
   <p class="meeting-facts">
     <span class="pill {{ style }}" data-meeting-status>{{ words }}</span>
