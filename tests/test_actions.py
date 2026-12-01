@@ -1,4 +1,5 @@
 """The Action Tracker: every action item, its tabs and filters, Mark done, and the calendar feed."""
+import re
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -150,3 +151,11 @@ def test_another_workspace_cant_mark_it_done(app, owner, demo):
     two_meetings(app, client)
     stranger, _ = demo
     assert post(stranger, f"/items/{action_ids(app, workspace_id)[0]}/done", {"done": "1"}).status_code == 404
+
+
+def test_the_list_fills_the_page_width():
+    """The owner's request (PR #4): no empty space beside the list on wide screens."""
+    css = (Path(__file__).parent.parent / "stickyminutes" / "static" / "style.css").read_text(encoding="utf-8")
+    for selector in (".action-list {", ".calendar-card {"):
+        for rule in re.findall(re.escape(selector) + r"[^}]*\}", css):
+            assert "max-width" not in rule, rule

@@ -543,7 +543,8 @@ table.table { width: 100%; border-collapse: collapse; }
 }
 /* The smallest phones: the numbers go, so the line still fits. */
 @media (max-width: 22.5rem) { .actions-bar .tab-count { display: none; } }
-.action-list { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: .6rem; max-width: 70rem; }
+/* The list fills the page's width, like the tab row above it (the owner's request: no empty space). */
+.action-list { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: .6rem; }
 .action-row { display: flex; gap: .85rem; align-items: flex-start; background: var(--surface); border: 1px solid var(--rule);
               border-left: 6px solid var(--note-edge-yellow); border-radius: var(--radius); padding: .75rem .9rem; box-shadow: var(--shadow); }
 .action-row.is-late { border-left-color: var(--danger); }
@@ -561,7 +562,7 @@ table.table { width: 100%; border-collapse: collapse; }
 .action-meta { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin: .25rem 0 0; font-size: .9rem; color: var(--muted); }
 .action-meta > span { display: inline-flex; align-items: center; gap: .3rem; }
 .late-word { color: var(--danger); font-weight: 700; }
-.calendar-card { max-width: 70rem; }
+.calendar-card > p { max-width: 80ch; }  /* the card is full width; only its words keep a readable line */
 .calendar-card h2 { display: flex; align-items: center; gap: .5rem; }
 .copy-row { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .5rem; }
 .copy-row input { flex: 1 1 20rem; max-width: none; font-family: ui-monospace, Consolas, monospace; font-size: .875rem; }
