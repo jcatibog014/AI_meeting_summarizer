@@ -246,8 +246,8 @@ code, .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; f
 summary.button { list-style: none; }
 summary.button::-webkit-details-marker { display: none; }
 
-.stack { display: grid; gap: 1rem; }
-.field { display: grid; gap: .3rem; }
+.stack { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }  /* never wider than its box, on phones too */
+.field { display: grid; gap: .3rem; grid-template-columns: minmax(0, 1fr); }
 .field-label { font-weight: 700; }
 .hint { font-weight: 400; color: var(--muted); font-size: .875rem; }
 .field-note { font-size: .875rem; color: var(--muted); }
@@ -401,7 +401,8 @@ table.table { width: 100%; border-collapse: collapse; }
 .drop-box { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; padding: 1rem; border: 2px dashed var(--control-border);
             border-radius: var(--radius); background: var(--surface-2); cursor: pointer; }
 .drop-box:hover { border-color: var(--accent); }
-.drop-box input { flex: 1 1 14rem; }
+.drop-box input { flex: 1 1 14rem; min-width: 0; }
+.drop-box > * { min-width: 0; }
 .or-line.wide { width: 100%; margin: .5rem 0; }
 .help-card { max-width: 56rem; margin-top: 1rem; }
 .plain-list { margin: 0; padding-left: 1.2rem; display: grid; gap: .35rem; }
@@ -686,3 +687,53 @@ meter { width: 4rem; height: .6rem; vertical-align: middle; }
 .finish-actions { flex: none; }
 .finish-actions form { margin: 0; }
 .summary-layout .minutes { min-width: 0; }
+
+/* ---------- Phones (the owner's request, PR #8) ---------- */
+/* The jump links above the notes: hidden while the columns sit side by side. */
+.board-jump { display: none; }
+.board-jump ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.board-jump a { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.5rem; padding: 0 .8rem; border-radius: 999px;
+                font-weight: 700; font-size: .875rem; text-decoration: none; color: var(--note-ink);
+                background: var(--note-bg, var(--surface)); border: 1px solid var(--note-edge, var(--control-border)); }
+.board-jump a[href="#transcript"] { color: var(--ink); }
+.board-jump .column-count { background: var(--surface); }
+.jump-green { --note-bg: var(--note-green); --note-edge: var(--note-edge-green); }
+.jump-blue { --note-bg: var(--note-blue); --note-edge: var(--note-edge-blue); }
+.jump-yellow { --note-bg: var(--note-yellow); --note-edge: var(--note-edge-yellow); }
+.jump-pink { --note-bg: var(--note-pink); --note-edge: var(--note-edge-pink); }
+.board-column h2 { scroll-margin-top: 1rem; }
+.ok-line svg { flex: none; }
+.two-fields > * { min-width: 0; }  /* a date box must not push the form wider than a phone (with .stack above) */
+
+/* Bigger things to tap on touch screens. */
+@media (pointer: coarse) {
+  .chip { min-height: 2rem; padding: .1rem .65rem; }
+  .proof summary { padding: .35rem 0; }
+}
+
+@media (max-width: 40rem) {
+  .card { padding: 1rem; }
+  /* A long title gets its own line, and the title's button goes under it (left) instead of squeezing it. */
+  .page-head { flex-wrap: wrap; justify-content: space-between; }
+  .page-head h1 { flex: 0 1 auto; }
+  .head-actions { margin-left: 0; }
+  .board-jump { display: block; margin: -.5rem 0 1.5rem; }
+  /* The transcript: a slimmer number column leaves more room for the words. */
+  .lines li { grid-template-columns: 1.6rem 1fr; gap: .4rem; padding: .45rem 0; }
+  /* Wide tables become a stack of small cards: the first cell is the title, the rest are "label ... value" lines. */
+  .table-wrap:has(.table-stack) { overflow-x: visible; }
+  .table-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .table-stack, .table-stack tbody, .table-stack tfoot, .table-stack tr { display: block; width: 100%; }
+  .table-stack tr { padding: .65rem .7rem; border-bottom: 1px solid var(--rule); }
+  .table-stack tfoot tr { border-top: 2px solid var(--rule); border-bottom: 0; }
+  .table-stack td, .table-stack th { display: flex; align-items: baseline; justify-content: flex-end; flex-wrap: wrap; gap: .25rem .5rem;
+                                     padding: .15rem 0; border: 0 !important; text-align: right; }
+  .table-stack td::before { content: attr(data-label); margin-right: auto; color: var(--muted); font-weight: 600; text-align: left; }
+  .table-stack td:not([data-label]) { justify-content: flex-start; text-align: left; }
+  .table-stack td:not([data-label])::before { content: none; }
+  .table-stack .stack-title { display: block; text-align: left; margin-bottom: .25rem; font-size: 1rem; font-weight: 700;
+                              text-transform: none; letter-spacing: 0; color: var(--ink); }
+}
+/* In the phone top bar the app's name stays on one line (the computer sidebar is narrow, so there it may wrap). */
+@media (max-width: 55.99rem) { .logo span { white-space: nowrap; } }
+@media (max-width: 22.5rem) { .sidebar-top .logo { font-size: 1.1rem; gap: .4rem; } .sidebar-top .logo-mark { width: 28px; height: 28px; } }

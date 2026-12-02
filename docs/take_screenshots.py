@@ -141,6 +141,11 @@ def main():
         shot(phone, "phone-meeting")
         phone.goto(BASE + "/actions")
         shot(phone, "phone-actions")
+        phone.goto(BASE + "/lab")
+        phone.locator(".table-stack").scroll_into_view_if_needed()
+        shot(phone, "phone-lab")
+        phone.goto(BASE + "/settings/ai")
+        shot(phone, "phone-settings")
         phone.close()
         browser.close()
 

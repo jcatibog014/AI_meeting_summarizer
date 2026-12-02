@@ -62,5 +62,13 @@ Python 3.13 is at `%LOCALAPPDATA%\Programs\Python\Python313\python.exe`. Use the
   - Meeting cards have a round red **push pin** (not a strip of tape, which looked like a glitch).
   - Transcript **line numbers** use `--faint`: light, but still 3:1 (`tests/test_look.py`); a lit line's number turns dark.
   - In **Settings forms**, Save sits under the fields on the left. Elsewhere, the main button stays last on the right.
+- **Phones (the owner's request, PR #8; the "Phones" section at the end of `style.css`, `tests/test_phone.py`):**
+  - `.stack` and `.field` grids have ONE `minmax(0, 1fr)` column, so a child (a date box, a file input) can never push a form wider than the screen. New Meeting used to be 400px wide on a 390px phone.
+  - Under 40rem, a page title's buttons go under the title, on the left, instead of squeezing it.
+  - The meeting page has **jump links** (`.board-jump`) to each note column (with its count) and the transcript. They show only under 40rem, where the columns stack into one long page.
+  - Wide tables use `table table-stack`: the first cell has `stack-title`, and every other cell has a `data-label` that matches its column heading. Under 40rem each row becomes a small card of "label … value" lines. Add both to any new wide table.
+  - The transcript's number column is slimmer, cards have 1rem padding, and line chips and Proof are bigger to tap on touch screens.
+  - The app's name stays on one line in the phone top bar (smaller under 22.5rem). It may wrap in the narrow computer sidebar.
+  - Check phones at 320 and 390px: nothing may scroll sideways.
 - **Kalam's handwritten 1 looks like an I:** numbers people must read (stat tiles) use Nunito, and titles avoid a bare number ("Run Details", not "Run 1"; the sample is "Budget Review: January to March", not "Q1").
 - **Every PR must keep the README's pictures up to date (the owner's standing rule).** Screenshots live in `docs/screenshots/` and every one is shown in the README. Retake them with `docs/take_screenshots.py` (Playwright + Edge, borrowed from `..\expense_tracker\.venv`; the app must be running on 5016 with `--debug`; every picture comes from Try the demo). `tests/test_readme.py` fails if the README and the folder disagree, or the README's test count drifts. In a PR description, link pictures with a full `raw.githubusercontent.com` address. Write the README in simple (A1-level) English.
