@@ -46,6 +46,15 @@
       </div>
     {% endif %}
   </section>
+  {# On phones the four columns stack into one long page: these links jump to each one (CSS shows them under 40rem). #}
+  <nav class="board-jump" aria-label="Jump to">
+    <ul>
+      {% for kind, heading, colour in sections %}
+        <li><a class="jump-{{ colour }}" href="#col-{{ kind }}">{{ heading }} <span class="column-count">{{ items[kind]|length }}</span></a></li>
+      {% endfor %}
+      <li><a href="#transcript">Transcript</a></li>
+    </ul>
+  </nav>
   <div class="board">
     {% for kind, heading, colour in sections %}
       <section class="board-column column-{{ colour }}" aria-labelledby="col-{{ kind }}">

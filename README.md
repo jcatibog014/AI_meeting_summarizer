@@ -127,6 +127,13 @@ Settings has four small pages, with a menu on the left: **Profile** (your accoun
   <img src="docs/screenshots/phone-actions.png" alt="Action items on a phone" width="260">
 </p>
 
+On a phone, a meeting has buttons at the top that jump to each kind of note and to the transcript. Wide tables, like the Quality Lab's runs, become a list of small cards. Settings has a row of buttons for its pages.
+
+<p>
+  <img src="docs/screenshots/phone-lab.png" alt="The Quality Lab's runs on a phone" width="260">
+  <img src="docs/screenshots/phone-settings.png" alt="Settings on a phone" width="260">
+</p>
+
 ## How the Checks Work
 
 Claude's answer passes three layers before it is saved:
@@ -151,7 +158,7 @@ If a layer finds problems, the app sends them back to Claude: "Your answer had t
 | SQLite and PostgreSQL | SQLite on your computer; PostgreSQL (Neon) on the live site. |
 | python-docx | Reads Word transcripts and makes the Word download. |
 | HTML, CSS and JavaScript | The pages and the sticky notes look. The pages also work without JavaScript. |
-| pytest | The tests (182 of them). They never call Claude: a stand-in answers. |
+| pytest | The tests (185 of them). They never call Claude: a stand-in answers. |
 | Render and Neon | The free web server and database for the live site. |
 
 ## Run It on Your Computer

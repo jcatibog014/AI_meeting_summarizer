@@ -11,14 +11,14 @@
         <p class="muted small">{{ about }}</p>
         {% if rows %}
           <div class="table-wrap">
-            <table class="table">
+            <table class="table table-stack">
               <thead><tr><th>Where</th><th class="num">Found</th><th class="num">Fixed</th></tr></thead>
               <tbody>
                 {% for where, count, fixed, example in rows %}
                   <tr>
-                    <td><code>{{ where }}</code><span class="example">Latest: {{ example }}</span></td>
-                    <td class="num">{{ count }}</td>
-                    <td class="num">{{ (fixed / count)|percent }}</td>
+                    <td class="stack-title"><code>{{ where }}</code><span class="example">Latest: {{ example }}</span></td>
+                    <td class="num" data-label="Found">{{ count }}</td>
+                    <td class="num" data-label="Fixed">{{ (fixed / count)|percent }}</td>
                   </tr>
                 {% endfor %}
               </tbody>

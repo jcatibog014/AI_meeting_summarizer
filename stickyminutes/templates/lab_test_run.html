@@ -18,23 +18,23 @@
     <p class="form-error">{{ run.error or 'The test run failed.' }}</p>
   {% endif %}
   <div class="card table-wrap">
-    <table class="table">
+    <table class="table table-stack">
       <thead><tr><th>Meeting</th><th class="num">Found</th><th class="num">Right owner</th><th class="num">Quotes on their line</th>
                  <th class="num">Tries</th><th>First time</th><th>Passed</th><th class="num">Made up</th><th class="num">Time</th></tr></thead>
       <tbody>
         {% for case in cases %}
           {% set r = by_case.get(case.key) %}
           <tr>
-            <td><strong>{{ case.title }}</strong>{% if r and r.get('error') %}<span class="example">{{ r.error }}</span>{% endif %}</td>
+            <td class="stack-title"><strong>{{ case.title }}</strong>{% if r and r.get('error') %}<span class="example">{{ r.error }}</span>{% endif %}</td>
             {% if r %}
-              <td class="num">{{ r.get('recall')|percent }}</td>
-              <td class="num">{{ r.get('owners')|percent }}</td>
-              <td class="num">{{ r.get('grounding')|percent }}</td>
-              <td class="num">{{ r.get('attempts') }}</td>
-              <td>{{ 'Yes' if r.get('first_try') else 'No' }}</td>
-              <td><span class="pill {{ 'pill-ok' if r.get('passed') else 'pill-warn' }}">{{ 'Yes' if r.get('passed') else 'No' }}</span></td>
-              <td class="num">{{ '–' if r.get('made_up') is none else r.made_up }}</td>
-              <td class="num">{{ r.get('seconds')|seconds }}</td>
+              <td class="num" data-label="Found">{{ r.get('recall')|percent }}</td>
+              <td class="num" data-label="Right owner">{{ r.get('owners')|percent }}</td>
+              <td class="num" data-label="Quotes on their line">{{ r.get('grounding')|percent }}</td>
+              <td class="num" data-label="Tries">{{ r.get('attempts') }}</td>
+              <td data-label="First time">{{ 'Yes' if r.get('first_try') else 'No' }}</td>
+              <td data-label="Passed"><span class="pill {{ 'pill-ok' if r.get('passed') else 'pill-warn' }}">{{ 'Yes' if r.get('passed') else 'No' }}</span></td>
+              <td class="num" data-label="Made up">{{ '–' if r.get('made_up') is none else r.made_up }}</td>
+              <td class="num" data-label="Time">{{ r.get('seconds')|seconds }}</td>
             {% else %}
               <td colspan="8" class="muted">Waiting&hellip;</td>
             {% endif %}
@@ -43,10 +43,10 @@
       </tbody>
       {% if run.summary %}
         <tfoot>
-          <tr><th>Average</th><td class="num">{{ run.summary.get('recall')|percent }}</td><td class="num">{{ run.summary.get('owners')|percent }}</td>
-              <td class="num">{{ run.summary.get('grounding')|percent }}</td><td class="num">{{ '%.1f'|format(run.summary.get('attempts') or 0) }}</td>
-              <td>{{ run.summary.get('first_try')|percent }}</td><td>{{ run.summary.get('passed')|percent }}</td>
-              <td class="num">{{ run.summary.get('made_up') }}</td><td class="num">{{ run.summary.get('seconds')|seconds }}</td></tr>
+          <tr><th class="stack-title">Average</th><td class="num" data-label="Found">{{ run.summary.get('recall')|percent }}</td><td class="num" data-label="Right owner">{{ run.summary.get('owners')|percent }}</td>
+              <td class="num" data-label="Quotes on their line">{{ run.summary.get('grounding')|percent }}</td><td class="num" data-label="Tries">{{ '%.1f'|format(run.summary.get('attempts') or 0) }}</td>
+              <td data-label="First time">{{ run.summary.get('first_try')|percent }}</td><td data-label="Passed">{{ run.summary.get('passed')|percent }}</td>
+              <td class="num" data-label="Made up">{{ run.summary.get('made_up') }}</td><td class="num" data-label="Time">{{ run.summary.get('seconds')|seconds }}</td></tr>
         </tfoot>
       {% endif %}
     </table>

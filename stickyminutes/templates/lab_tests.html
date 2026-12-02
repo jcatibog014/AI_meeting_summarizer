@@ -41,7 +41,7 @@
   <section class="card table-wrap compare-card">
     <h2>Results</h2>
     {% if runs %}
-      <table class="table">
+      <table class="table table-stack">
         <thead>
           <tr><th>Run</th><th>Prompt</th><th>Model</th><th class="num">Found</th><th class="num">Right owner</th><th class="num">Quotes on their line</th>
               <th class="num">Right first time</th><th class="num">Passed</th><th class="num">Made up</th><th class="num">Cost</th></tr>
@@ -50,17 +50,17 @@
           {% for run in runs %}
             {% set sum = run.summary or {} %}
             <tr>
-              <td><a href="{{ url_for('lab.test_run', run_id=run.id) }}">{{ run.created_at|when }}</a>
+              <td class="stack-title"><a href="{{ url_for('lab.test_run', run_id=run.id) }}">{{ run.created_at|when }}</a>
                 {% if run.status in ('queued', 'running') %}<span class="pill pill-accent">Running</span>{% elif run.status == 'failed' %}<span class="pill pill-danger">Failed</span>{% endif %}</td>
-              <td>{{ run.prompt_version }}</td>
-              <td>{{ 'Sample' if run.sample else 'Practice' if run.practice else run.model }}</td>
-              <td class="num">{{ sum.get('recall')|percent }} <meter min="0" max="1" value="{{ sum.get('recall') or 0 }}"></meter></td>
-              <td class="num">{{ sum.get('owners')|percent }}</td>
-              <td class="num">{{ sum.get('grounding')|percent }} <meter min="0" max="1" value="{{ sum.get('grounding') or 0 }}"></meter></td>
-              <td class="num">{{ sum.get('first_try')|percent }}</td>
-              <td class="num">{{ sum.get('passed')|percent }}</td>
-              <td class="num">{{ sum.get('made_up', '–') }}</td>
-              <td class="num">{{ '–' if run.practice or run.sample else run.cost_micros|dollars }}</td>
+              <td data-label="Prompt">{{ run.prompt_version }}</td>
+              <td data-label="Model">{{ 'Sample' if run.sample else 'Practice' if run.practice else run.model }}</td>
+              <td class="num" data-label="Found">{{ sum.get('recall')|percent }} <meter min="0" max="1" value="{{ sum.get('recall') or 0 }}"></meter></td>
+              <td class="num" data-label="Right owner">{{ sum.get('owners')|percent }}</td>
+              <td class="num" data-label="Quotes on their line">{{ sum.get('grounding')|percent }} <meter min="0" max="1" value="{{ sum.get('grounding') or 0 }}"></meter></td>
+              <td class="num" data-label="Right first time">{{ sum.get('first_try')|percent }}</td>
+              <td class="num" data-label="Passed">{{ sum.get('passed')|percent }}</td>
+              <td class="num" data-label="Made up">{{ sum.get('made_up', '–') }}</td>
+              <td class="num" data-label="Cost">{{ '–' if run.practice or run.sample else run.cost_micros|dollars }}</td>
             </tr>
           {% endfor %}
         </tbody>
