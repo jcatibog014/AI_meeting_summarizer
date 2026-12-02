@@ -31,6 +31,9 @@ def test_every_page_of_the_demo_shows_an_example(app, demo):
         "/lab/problems": "action_items.#.evidence.#",
         "/lab/tests": "v2",
         "/settings": "Kape Cloud Meetings",
+        "/settings/workspace": "Asia/Manila",
+        "/settings/ai": "Claude Opus 5.5",
+        "/settings/appearance": "Theme",
         "/meetings/new": "Where to Find a Transcript",
     }
     for url, expected in pages.items():

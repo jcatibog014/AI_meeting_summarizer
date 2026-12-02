@@ -45,9 +45,9 @@
       <div class="note-actions">
         {% if item.review == 'unreviewed' %}
           <form method="post" action="{{ url_for('review.decide', item_id=item.id) }}">{{ csrf() }}<input type="hidden" name="decision" value="accept">
-            <button class="note-button" type="submit">{{ icon('check', 14) }} Accept</button></form>
+            <button class="note-button note-accept" type="submit">{{ icon('check', 14) }} Accept</button></form>
           <form method="post" action="{{ url_for('review.decide', item_id=item.id) }}">{{ csrf() }}<input type="hidden" name="decision" value="reject">
-            <button class="note-button" type="submit">{{ icon('x', 14) }} Reject</button></form>
+            <button class="note-button note-reject" type="submit">{{ icon('x', 14) }} Reject</button></form>
         {% else %}
           <form method="post" action="{{ url_for('review.decide', item_id=item.id) }}">{{ csrf() }}<input type="hidden" name="decision" value="undo">
             <button class="note-button" type="submit">{{ icon('retry', 14) }} Undo</button></form>

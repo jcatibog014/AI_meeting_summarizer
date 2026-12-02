@@ -20,7 +20,8 @@
     <form method="post" action="{{ url_for('summaries.start', meeting_id=meeting.id) }}" class="stack"
           {% if run %}data-confirm="Run the summary again? The notes on this page, and your changes to them, are replaced."{% endif %}>
       {{ csrf() }}
-      <button class="button button-block" type="submit">{{ icon('retry' if run else 'sparkle') }} {{ 'Run again' if run else 'Summarize' }}</button>
+      {# Run again replaces the notes and costs a real summary, so it is an outline button; it stays solid only when it is free (practice mode). #}
+      <button class="button button-block{% if run and not practice %} button-quiet{% endif %}" type="submit">{{ icon('retry' if run else 'sparkle') }} {{ 'Run again' if run else 'Summarize' }}</button>
       <p class="muted small">
         {% if practice %}Free in practice mode.
         {% else %}{{ model_label }}, {{ estimate_micros|cents }}.{% if runs_left is not none %} The demo has {{ plural(runs_left, 'real summary', 'real summaries') }} left today.{% endif %}
