@@ -45,8 +45,10 @@ def test_text_is_easy_to_read(theme):
     for ink, paper in [("--ink", "--board"), ("--ink", "--surface"), ("--muted", "--surface"), ("--muted", "--board"),
                        ("--link", "--surface"), ("--on-accent", "--accent"), ("--danger", "--surface"),
                        ("--ok", "--ok-soft"), ("--warn", "--warn-soft"), ("--danger", "--danger-soft"),
-                       ("--link", "--accent-soft")]:
+                       ("--link", "--accent-soft"), ("--ink", "--accent-soft"), ("--surface", "--ok")]:
         assert contrast(theme[ink], theme[paper]) >= 4.5, (ink, paper)
+    # Line numbers are faint on purpose (the owner's request), but still 3:1, like a control's edge.
+    assert contrast(theme["--faint"], theme["--surface"]) >= 3
     for note in ("green", "blue", "yellow", "pink"):
         assert contrast(theme["--note-ink"], theme[f"--note-{note}"]) >= 4.5, note
         assert contrast(theme["--note-muted"], theme[f"--note-{note}"]) >= 4.5, note

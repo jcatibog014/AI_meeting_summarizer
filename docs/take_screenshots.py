@@ -120,6 +120,8 @@ def main():
         shot(page, "lab-test-run")
         page.goto(BASE + "/settings")
         shot(page, "settings")
+        page.goto(BASE + "/settings/ai")
+        shot(page, "settings-ai")
 
         visitor = browser.new_page(viewport=DESKTOP)
         visitor.goto(share)

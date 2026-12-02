@@ -1,7 +1,10 @@
 """Review & Proof: accepting, rejecting and editing notes, and the proof shown with them."""
+import re
+
 from sqlalchemy import select
 
 from stickyminutes import db
+from stickyminutes.llm import FakeClaude
 from stickyminutes.models import Item, Meeting
 
 from .conftest import post, text, words
@@ -32,6 +35,24 @@ def test_the_notes_show_their_proof_and_buttons(app, owner):
     assert "Proof" in page and "“We agreed last week on 450 pesos, so let's keep it.” line 4" in page
     assert page.count("Accept") >= 6 and "Reject" in page
     assert text(client.get(f"/meetings/{meeting_id}")).count('aria-label="Edit"') == 6
+
+
+def test_accept_is_the_green_button_and_reject_an_outline(app, owner):
+    client, _ = owner
+    meeting_id = summarized(app, client)
+    page = text(client.get(f"/meetings/{meeting_id}"))
+    assert page.count('class="note-button note-accept"') == 6
+    assert page.count('class="note-button note-reject"') == 6
+
+
+def test_run_again_is_an_outline_button_unless_it_is_free(app, owner):
+    client, _ = owner
+    meeting_id = summarized(app, client)  # as if with an API key: running again costs money
+    page = text(client.get(f"/meetings/{meeting_id}"))
+    assert re.search(r'class="button button-block button-quiet" type="submit">.*?Run again', page, re.S)
+    app.extensions["claude"] = FakeClaude()  # practice mode: free, so it may stay solid
+    page = text(client.get(f"/meetings/{meeting_id}"))
+    assert re.search(r'class="button button-block" type="submit">.*?Run again', page, re.S)
 
 
 def test_accept_reject_and_undo(app, owner):

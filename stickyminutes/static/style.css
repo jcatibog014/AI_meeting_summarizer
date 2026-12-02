@@ -18,6 +18,7 @@
   --surface-2: #f1ece0;
   --ink: #2b2a26;
   --muted: #625d52;
+  --faint: #938d81;  /* line numbers: there to point at, not to read (3:1) */
   --rule: #e3ddcf;
   --control-border: #8f887a;
   --accent: #1f5fbf;
@@ -62,6 +63,7 @@
     --surface-2: #2a3039;
     --ink: #ece8df;
     --muted: #b1ab9f;
+    --faint: #7a756b;
     --rule: #353c47;
     --control-border: #7d7869;
     --accent: #6ea8ff;
@@ -100,6 +102,7 @@
   --surface-2: #2a3039;
   --ink: #ece8df;
   --muted: #b1ab9f;
+  --faint: #7a756b;
   --rule: #353c47;
   --control-border: #7d7869;
   --accent: #6ea8ff;
@@ -267,7 +270,10 @@ input[type="file"] { font: inherit; max-width: 100%; }
 .choices { border: 0; padding: 0; margin: 0; display: grid; gap: .5rem; }
 .choice { display: flex; gap: .7rem; align-items: flex-start; padding: .65rem .8rem; border: 1px solid var(--rule);
           border-radius: var(--radius); background: var(--surface); cursor: pointer; max-width: 40rem; }
-.choice:has(input:checked) { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+/* Each choice is a card you click: a hover shows that the others can be picked too. */
+.choice:hover { border-color: var(--control-border); background: var(--surface-2); }
+.choice:has(input:checked) { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); background: var(--surface); }
+.choice:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
 .choice span { display: grid; }
 .choice small { color: var(--muted); }
 .choice input { margin-top: .3rem; accent-color: var(--accent); }
@@ -285,8 +291,30 @@ input[type="file"] { font: inherit; max-width: 100%; }
 /* ---------- Cards, tables, pills ---------- */
 .card { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.1rem 1.25rem; }
 .card + .card { margin-top: 1rem; }
-.settings { display: grid; gap: 1rem; }
+/* Settings: its own menu on the left, one small page on the right (pills on top below 48rem). */
+.settings-layout { display: grid; gap: 1rem 1.75rem; align-items: start; }
+.settings-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.settings-nav a { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.25rem; padding: 0 .9rem; border-radius: 999px;
+                  border: 1px solid var(--control-border); background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 600; }
+.settings-nav a:hover { border-color: var(--ink); }
+.settings-nav a[aria-current="page"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+@media (min-width: 48rem) {
+  .settings-layout { grid-template-columns: 13rem minmax(0, 46rem); }
+  .settings-nav { position: sticky; top: 1rem; }
+  .settings-nav ul { display: grid; gap: .15rem; }
+  .settings-nav a { display: flex; min-height: 0; padding: .55rem .75rem; border: 0; border-left: 4px solid transparent; border-radius: var(--radius);
+                    background: none; }
+  .settings-nav a:hover { background: var(--surface-2); }
+  .settings-nav a[aria-current="page"] { background: var(--surface); color: var(--ink); border-left-color: var(--accent); box-shadow: var(--shadow); }
+}
+.settings { display: grid; gap: 1rem; min-width: 0; }
 .settings .card + .card { margin-top: 0; }
+.settings .card > :last-child { margin-bottom: 0; }
+/* Fields keep a readable width (the owner's request); the Save button sits under them on the left. */
+.settings input:not([type="radio"]), .settings select, .settings .choice, .settings .compact-facts { max-width: 28rem; }
+.demo-banner { display: flex; align-items: center; gap: .5rem; margin: 0; padding: .5rem .8rem; border-radius: var(--radius);
+               background: var(--accent-soft); color: var(--ink); font-weight: 600; font-size: .9375rem; }
+.demo-banner svg { flex: none; color: var(--link); }
 .table-wrap { overflow-x: auto; }
 table.table { width: 100%; border-collapse: collapse; }
 .table th, .table td { text-align: left; padding: .6rem .7rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
@@ -354,10 +382,12 @@ table.table { width: 100%; border-collapse: collapse; }
 .meeting-card:nth-child(3n + 1) a { transform: rotate(-.6deg); }
 .meeting-card:nth-child(3n + 2) a { transform: rotate(.5deg); }
 .meeting-card a:hover, .meeting-card a:focus-visible { transform: translateY(-2px) rotate(0); }
-/* A strip of tape across the top. */
-.meeting-card a::before { content: ""; position: absolute; top: -.55rem; left: 50%; width: 4.5rem; height: 1.1rem;
-                          transform: translateX(-50%) rotate(-2deg); background: var(--note-yellow);
-                          opacity: .9; border: 1px solid var(--note-edge-yellow); }
+/* A round push pin at the top: a shiny red head with its shadow on the card
+   (it replaced a strip of tape that looked like a glitch, PR #7). */
+.meeting-card a::before { content: ""; position: absolute; top: -.5rem; left: 50%; width: 1.05rem; height: 1.05rem; border-radius: 50%;
+                          transform: translateX(-50%);
+                          background: radial-gradient(circle at 35% 30%, #ffb3ab 0 12%, #e5483a 38%, #a3241a 100%);
+                          box-shadow: 0 2px 2px rgba(0, 0, 0, .28), 2px 4px 5px rgba(0, 0, 0, .18); }
 .meeting-card-date { font-size: .8125rem; color: var(--muted); font-weight: 700; }
 .meeting-card-title { font-family: var(--hand); font-weight: 700; font-size: 1.3rem; line-height: 1.2; overflow-wrap: anywhere; }
 .meeting-card-text { color: var(--muted); font-size: .9375rem; }
@@ -397,12 +427,13 @@ table.table { width: 100%; border-collapse: collapse; }
 .lines li { display: grid; grid-template-columns: 2.6rem 1fr; gap: .5rem; padding: .45rem .4rem; border-radius: 4px;
             scroll-margin-top: 5rem; }
 .lines li + li { border-top: 1px dashed var(--rule); }
-.line-n { color: var(--muted); font-size: .8125rem; font-variant-numeric: tabular-nums; text-align: right; padding-top: .15rem; }
+.line-n { color: var(--faint); font-size: .8125rem; font-variant-numeric: tabular-nums; text-align: right; padding-top: .15rem; }
 .line-body { display: grid; min-width: 0; }
 .line-who { font-weight: 700; font-size: .9375rem; }
 .line-at { font-weight: 400; color: var(--muted); font-size: .8125rem; margin-left: .3rem; }
 .line-text { overflow-wrap: anywhere; }
 .lines li:target, .lines li.is-lit { background: var(--highlight); }
+.lines li:target .line-n, .lines li.is-lit .line-n { color: var(--ink); }
 
 /* ---------- Summarizing, notices ---------- */
 .working { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.25rem; }
@@ -447,7 +478,9 @@ table.table { width: 100%; border-collapse: collapse; }
 .note-meta { display: flex; flex-wrap: wrap; gap: .25rem .9rem; }
 .note-meta > span { display: inline-flex; align-items: center; gap: .3rem; }
 .note-meta .muted { color: var(--note-muted); }
-.priority-high { font-weight: 700; color: var(--danger); }
+/* High priority is a red pill, so it stands apart from the grey facts beside it. */
+.priority-high { display: inline-flex; align-items: center; padding: .02rem .55rem; border-radius: 999px; font-size: .8125rem;
+                 font-weight: 700; color: var(--danger); background: var(--danger-soft); border: 1px solid var(--danger); }
 .note-flag { display: flex; gap: .35rem; align-items: flex-start; font-size: .875rem; font-weight: 600; color: var(--note-ink);
              background: var(--surface); border: 1px dashed var(--warn); border-radius: 4px; padding: .3rem .5rem; }
 .note-flag svg { flex: none; margin-top: .2rem; color: var(--warn); }
@@ -498,6 +531,10 @@ table.table { width: 100%; border-collapse: collapse; }
                font: inherit; font-size: .8125rem; font-weight: 700; color: var(--note-ink); background: color-mix(in srgb, var(--surface) 70%, transparent);
                border: 1px solid color-mix(in srgb, var(--note-ink) 35%, transparent); cursor: pointer; text-decoration: none; }
 .note-button:hover { background: var(--surface); border-color: var(--note-ink); }
+/* Accept is the main step, solid green; Reject stays an outline and turns red on hover. */
+.note-button.note-accept { background: var(--ok); border-color: var(--ok); color: var(--surface); }
+.note-button.note-accept:hover { filter: brightness(.9); background: var(--ok); border-color: var(--ok); }
+.note-button.note-reject:hover { color: var(--danger); border-color: var(--danger); }
 @media (pointer: coarse) { .note-button { min-height: 2.75rem; padding: 0 .8rem; } }
 .edit-layout { display: grid; gap: 1.25rem; align-items: start; max-width: 70rem; }
 @media (min-width: 60rem) { .edit-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
@@ -552,11 +589,13 @@ table.table { width: 100%; border-collapse: collapse; }
 .action-row.is-done { border-left-color: var(--ok); opacity: .8; }
 .action-row.is-done .action-task { text-decoration: line-through; }
 .done-form { margin: 0; }
-.tick-box { flex: none; width: 1.6rem; height: 1.6rem; margin-top: .1rem; border-radius: 5px; border: 2px solid var(--control-border);
+/* A normal-sized tick box on computers, green once done; a bigger one for fingers on touch screens. */
+.tick-box { flex: none; width: 1.2rem; height: 1.2rem; margin-top: .2rem; border-radius: 4px; border: 2px solid var(--control-border);
             background: var(--surface); color: var(--on-accent); display: grid; place-items: center; cursor: pointer; padding: 0; }
-.tick-box:hover { border-color: var(--accent); }
+.tick-box svg { width: .85rem; height: .85rem; }
+.tick-box:hover { border-color: var(--ok); }
 .tick-box[aria-pressed="true"] { background: var(--ok); border-color: var(--ok); color: var(--surface); }
-@media (pointer: coarse) { .tick-box { width: 2.25rem; height: 2.25rem; } }
+@media (pointer: coarse) { .tick-box { width: 2.25rem; height: 2.25rem; margin-top: 0; border-radius: 5px; } .tick-box svg { width: 1rem; height: 1rem; } }
 .action-body { min-width: 0; flex: 1; }
 .action-task { font-weight: 700; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
 .action-task:hover { text-decoration: underline; }

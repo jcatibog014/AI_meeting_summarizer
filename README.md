@@ -73,7 +73,7 @@ Upload a file or paste the words. The page says where to find a transcript in Zo
 
 ### Action Items
 
-All action items in one list, with Open, Overdue, Done and All tabs, and a filter by person.
+All action items in one list, with All, Open, Overdue and Done tabs, and a filter by person. Tick the box when a task is done. High priority tasks have a red tag.
 
 ![The Action Items page](docs/screenshots/actions.png)
 
@@ -111,9 +111,11 @@ The test set: 6 meetings with known answers. Compare two prompts or two models.
 
 ### Settings
 
-Your account, the workspace, the Claude model, the prompt, the theme, and Log out.
+Settings has four small pages, with a menu on the left: **Profile** (your account and Log out), **Workspace** (name and time zone), **AI & Models** (the Claude model and the prompt) and **Appearance** (the theme). On a phone, the menu is a row of buttons at the top.
 
-![Settings](docs/screenshots/settings.png)
+![Settings: Profile](docs/screenshots/settings.png)
+
+![Settings: AI & Models](docs/screenshots/settings-ai.png)
 
 ### Dark Mode and Phones
 
@@ -149,7 +151,7 @@ If a layer finds problems, the app sends them back to Claude: "Your answer had t
 | SQLite and PostgreSQL | SQLite on your computer; PostgreSQL (Neon) on the live site. |
 | python-docx | Reads Word transcripts and makes the Word download. |
 | HTML, CSS and JavaScript | The pages and the sticky notes look. The pages also work without JavaScript. |
-| pytest | The tests (167 of them). They never call Claude: a stand-in answers. |
+| pytest | The tests (182 of them). They never call Claude: a stand-in answers. |
 | Render and Neon | The free web server and database for the live site. |
 
 ## Run It on Your Computer
