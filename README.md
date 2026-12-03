@@ -158,7 +158,7 @@ If a layer finds problems, the app sends them back to Claude: "Your answer had t
 | SQLite and PostgreSQL | SQLite on your computer; PostgreSQL (Neon) on the live site. |
 | python-docx | Reads Word transcripts and makes the Word download. |
 | HTML, CSS and JavaScript | The pages and the sticky notes look. The pages also work without JavaScript. |
-| pytest | The tests (189 of them). They never call Claude: a stand-in answers. |
+| pytest | The tests (190 of them). They never call Claude: a stand-in answers. |
 | Render and Neon | The free web server and database for the live site. |
 
 ## Run It on Your Computer
