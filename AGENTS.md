@@ -53,7 +53,7 @@ Python 3.13 is at `%LOCALAPPDATA%\Programs\Python\Python313\python.exe`. Use the
 - **Page titles are bare:** `page_head(title)` from `_macros.html`, with no line of text under the title.
 - **Title Case** for the menu, page titles, section headings, tabs and empty-state titles. **Sentence case** for everything else: buttons ("New meeting", "Run again"), labels, hints, messages. The main button of a page is last on the right.
 - Controls are the same height (`--control-height`). Sizes in `rem`; the root font steps up at 1600 / 1920 / 2300px. Tabs are pills that wrap, never a sideways scroll. Phone layouts fit the screen with no sideways scrolling.
-- The sidebar shows from 56rem up; below that, a top bar with a Menu button.
+- The sidebar shows from 56rem up. **Below that there is no menu button (the owner's request, PR #10):** a slim top bar (logo, Demo tag) and a bar fixed to the bottom of the screen (`.bottom-nav` in `_sidebar.html`) with three tabs: Meetings, Action Items (with the open count) and **Profile** (your avatar; it opens Settings, which holds everything else). The current tab has a soft blue pill behind its icon. The page and the toasts leave room for the bar (`--bottom-nav`), and it stays above the iPhone's home bar (`env(safe-area-inset-bottom)`, `viewport-fit=cover`). It needs no JavaScript. On Settings and Quality Lab pages, Profile is the current tab.
 - **Buttons and tags from the owner's UI review (PR #7):**
   - On a note, **Accept is solid green** (`note-accept`) and **Reject an outline** that turns red on hover (`note-reject`).
   - **Run again is an outline button** (it replaces the notes and costs a real summary). It stays solid only in practice mode, where it is free (`_summary_side.html`).

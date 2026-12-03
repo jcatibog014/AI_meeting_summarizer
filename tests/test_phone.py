@@ -53,3 +53,41 @@ def test_forms_and_long_titles_fit_a_phone():
     phone = CSS.split("/* ---------- Phones")[1]
     assert ".page-head { flex-wrap: wrap;" in phone
     assert ".board-jump { display: block;" in phone
+
+
+def bottom_bar(page):
+    """The bottom bar's (link, label) pairs, and the label marked as the current page."""
+    nav = re.search(r'<nav class="bottom-nav" aria-label="Main">.*?</nav>', page, re.S).group(0)
+    links = re.findall(r'<a href="([^"]+)"[^>]*>.*?<span>([^<]+)</span>', nav, re.S)
+    current = re.findall(r'aria-current="page">.*?<span>([^<]+)</span>', nav, re.S)
+    return links, current
+
+
+def test_phones_get_a_bottom_bar_instead_of_a_menu_button(owner):
+    """The owner's request (PR #10): three tabs at the bottom; Settings is behind Profile."""
+    client, _ = owner
+    page = text(client.get("/meetings"))
+    assert "data-menu-button" not in page and 'aria-label="Menu"' not in page
+    links, current = bottom_bar(page)
+    assert links == [("/meetings", "Meetings"), ("/actions", "Action Items"), ("/settings", "Profile")]
+    assert current == ["Meetings"]
+    for url, here in (("/actions", "Action Items"), ("/settings/ai", "Profile"), ("/lab", "Profile")):
+        assert bottom_bar(text(client.get(url)))[1] == [here], url
+
+
+def test_the_bottom_bar_shows_the_open_action_count(app, demo):
+    client, _ = demo
+    page = text(client.get("/meetings"))
+    sidebar_count = re.search(r'<span class="count" title="Open action items">(\d+)</span>', page).group(1)
+    assert f'<b class="bottom-count" title="Open action items">{sidebar_count}</b>' in page
+
+
+def test_the_bottom_bar_is_for_phones_only_and_never_hides_the_page():
+    assert re.search(r"@media \(min-width: 56rem\) \{[^@]*\.bottom-nav \{ display: none; \}", CSS)
+    assert re.search(r"^\.sidebar-menu \{ display: none; \}", CSS, re.M)  # no menu under 56rem, JavaScript or not
+    phone = re.search(r"@media \(max-width: 55\.99rem\) \{\n(.*?)\n\}", CSS, re.S).group(1)
+    assert "padding-bottom: calc(var(--bottom-nav)" in phone  # the end of a page clears the bar
+    assert "@media (max-width: 55.99rem) { .toasts { bottom: calc(var(--bottom-nav)" in CSS  # toasts sit above it
+    assert "env(safe-area-inset-bottom)" in CSS  # above the iPhone's home bar
+    base = (Path(__file__).parent.parent / "stickyminutes" / "templates" / "base.html").read_text(encoding="utf-8")
+    assert "viewport-fit=cover" in base
