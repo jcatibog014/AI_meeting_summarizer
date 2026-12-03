@@ -25,7 +25,7 @@ Open the app and click **Try the demo**. You are Lea, who runs the meetings at K
 | Calendar | A private calendar link: the due dates show in Google Calendar, Outlook or Apple Calendar. |
 | Export | Download Word or Markdown, print or save as PDF, or copy the minutes into an email. |
 | Share | A read-only link to the minutes, for people without a login. You can turn it off. |
-| Quality Lab | See every try, every problem the checks found, the tokens and the cost. Run a test set of 6 meetings to compare prompts and models. |
+| Quality Lab | See every try, every problem the checks found, the tokens and the cost. Run a test set of 6 meetings to compare prompts and models. You don't need it to take notes, so it is not in the menu: open it from Settings → AI & Models. |
 | Money | A daily spending limit for the whole site. Without an API key, the app runs in free practice mode. |
 | Look | Sticky notes on a dotted board, in light or dark. Works on phones. |
 
@@ -91,7 +91,7 @@ The shared page shows only the minutes, not the transcript.
 
 ### Quality Lab
 
-How the summaries went: tries, problems, tokens, cost and time.
+How the summaries went: tries, problems, tokens, cost and time. It checks Claude's work; you don't need it to take notes. So it is not in the menu: open it from **Settings → AI & Models → Open Quality Lab**, or from **See how this run went** on a meeting.
 
 ![The Quality Lab runs](docs/screenshots/lab.png)
 
@@ -158,7 +158,7 @@ If a layer finds problems, the app sends them back to Claude: "Your answer had t
 | SQLite and PostgreSQL | SQLite on your computer; PostgreSQL (Neon) on the live site. |
 | python-docx | Reads Word transcripts and makes the Word download. |
 | HTML, CSS and JavaScript | The pages and the sticky notes look. The pages also work without JavaScript. |
-| pytest | The tests (185 of them). They never call Claude: a stand-in answers. |
+| pytest | The tests (186 of them). They never call Claude: a stand-in answers. |
 | Render and Neon | The free web server and database for the live site. |
 
 ## Run It on Your Computer

@@ -3,7 +3,7 @@
 {% from "_icons.html" import icon %}
 {% block title %}Test Set - Quality Lab - {{ APP_NAME }}{% endblock %}
 {% block content %}
-  {{ page_head('Quality Lab') }}
+  {{ page_head('Quality Lab', back=url_for('settings.page', section='ai'), back_label='AI & Models') }}
   {% include "_lab_tabs.html" %}
   <div class="tests-layout">
     <section class="card">

@@ -104,6 +104,15 @@
           </form>
         </section>
 
+        {# The Quality Lab is a tool for checking Claude, not for taking notes, so it is here and not in the menu (the owner's choice, PR #9). #}
+        {% if has_page('lab.index') %}
+          <section class="card" id="quality-lab">
+            <h2>Quality Lab</h2>
+            <p class="muted">See how each summary went: the tries, the problems the checks caught, and the cost. Run the test set to compare prompts and models.</p>
+            <a class="button button-quiet" href="{{ url_for('lab.index') }}">{{ icon('lab') }} Open Quality Lab</a>
+          </section>
+        {% endif %}
+
       {% elif section == 'appearance' %}
         <section class="card" id="appearance" data-theme-settings>
           <h2>Appearance</h2>

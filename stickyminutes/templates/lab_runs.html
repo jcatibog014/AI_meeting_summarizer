@@ -2,7 +2,7 @@
 {% from "_macros.html" import page_head, empty %}
 {% block title %}Quality Lab - {{ APP_NAME }}{% endblock %}
 {% block content %}
-  {{ page_head('Quality Lab') }}
+  {{ page_head('Quality Lab', back=url_for('settings.page', section='ai'), back_label='AI & Models') }}
   {% include "_lab_tabs.html" %}
   {% if runs %}
     {% if runs|selectattr('sample')|list %}<p class="muted small">Runs marked Sample were written for the demo, not made by Claude. They went through the same checks.</p>{% endif %}
