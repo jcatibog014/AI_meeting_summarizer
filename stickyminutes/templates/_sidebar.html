@@ -21,8 +21,7 @@
       <ul class="side-links">
         {{ link('meetings.index', 'Meetings', 'meetings', section == 'meetings') }}
         {% call link('actions.index', 'Action Items', 'actions', section == 'actions') %}{% set open_count = open_actions(g.workspace) if open_actions is defined else 0 %}{% if open_count %}<span class="count" title="Open action items">{{ open_count }}</span>{% endif %}{% endcall %}
-        {{ link('lab.index', 'Quality Lab', 'lab', section == 'lab') }}
-        {{ link('settings.page', 'Settings', 'settings', section == 'settings') }}
+        {{ link('settings.page', 'Settings', 'settings', section in ('settings', 'lab')) }}
       </ul>
     </nav>
     <a class="sidebar-foot" href="{{ url_for('settings.page') }}">

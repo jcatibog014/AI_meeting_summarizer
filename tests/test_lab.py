@@ -1,4 +1,6 @@
 """The Quality Lab: runs and their problems, and the test set's scoring."""
+import re
+
 from sqlalchemy import select
 
 from stickyminutes import db, evals, summarize
@@ -8,6 +10,28 @@ from stickyminutes.models import EvalRun, Workspace
 from .conftest import post, text, words
 from .samples import GOOD, with_action
 from .test_summarize import add_meeting, latest, run_summary, use_claude
+
+
+def menu(page):
+    """The menu's labels, and the one marked as the current page."""
+    nav = re.search(r'<nav aria-label="Main">.*?</nav>', page, re.S).group(0)
+    labels = re.findall(r"<span>([^<]+)</span>", nav)
+    current = re.findall(r'aria-current="page">.*?<span>([^<]+)</span>', nav, re.S)
+    return labels, current
+
+
+def test_the_lab_is_not_in_the_menu_but_one_click_from_ai_and_models(owner):
+    """The owner's choice (PR #9): the Lab checks Claude; it isn't for taking notes, so it opens from Settings."""
+    client, _ = owner
+    labels, _ = menu(text(client.get("/meetings")))
+    assert labels == ["Meetings", "Action Items", "Settings"]
+    ai_page = text(client.get("/settings/ai"))
+    assert 'href="/lab"' in ai_page and "Open Quality Lab" in ai_page
+    assert 'href="/lab"' not in text(client.get("/settings"))  # only on AI & Models
+    for url in ("/lab", "/lab/problems", "/lab/tests"):
+        page = text(client.get(url))
+        assert '<a class="back-link" href="/settings/ai">← AI & Models</a>' in page, url
+        assert menu(page)[1] == ["Settings"], url  # you are still "in" Settings
 
 
 def test_the_runs_page_counts_tries_problems_and_cost(app, owner):
