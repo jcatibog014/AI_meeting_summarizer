@@ -27,7 +27,7 @@ Open the app and click **Try the demo**. You are Lea, who runs the meetings at K
 | Share | A read-only link to the minutes, for people without a login. You can turn it off. |
 | Quality Lab | See every try, every problem the checks found, the tokens and the cost. Run a test set of 6 meetings to compare prompts and models. You don't need it to take notes, so it is not in the menu: open it from Settings → AI & Models. |
 | Money | A daily spending limit for the whole site. Without an API key, the app runs in free practice mode. |
-| Look | Sticky notes on a dotted board, in light or dark. Works on phones. |
+| Look | Sticky notes on a dotted board, in light or dark. Works on phones, with a bar of three tabs at the bottom of the screen. |
 
 ## Pictures
 
@@ -127,7 +127,7 @@ Settings has four small pages, with a menu on the left: **Profile** (your accoun
   <img src="docs/screenshots/phone-actions.png" alt="Action items on a phone" width="260">
 </p>
 
-On a phone, a meeting has buttons at the top that jump to each kind of note and to the transcript. Wide tables, like the Quality Lab's runs, become a list of small cards. Settings has a row of buttons for its pages.
+On a phone there is no menu button. A bar at the bottom of the screen has **Meetings**, **Action Items** and **Profile** (your picture; it opens Settings). A meeting has buttons at the top that jump to each kind of note and to the transcript. Wide tables, like the Quality Lab's runs, become a list of small cards. Settings has a row of buttons for its pages.
 
 <p>
   <img src="docs/screenshots/phone-lab.png" alt="The Quality Lab's runs on a phone" width="260">
@@ -158,7 +158,7 @@ If a layer finds problems, the app sends them back to Claude: "Your answer had t
 | SQLite and PostgreSQL | SQLite on your computer; PostgreSQL (Neon) on the live site. |
 | python-docx | Reads Word transcripts and makes the Word download. |
 | HTML, CSS and JavaScript | The pages and the sticky notes look. The pages also work without JavaScript. |
-| pytest | The tests (186 of them). They never call Claude: a stand-in answers. |
+| pytest | The tests (189 of them). They never call Claude: a stand-in answers. |
 | Render and Neon | The free web server and database for the live site. |
 
 ## Run It on Your Computer

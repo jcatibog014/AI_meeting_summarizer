@@ -167,7 +167,8 @@ a:hover { text-decoration-thickness: 2px; }
 code, .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .9em; }
 * { scrollbar-width: thin; scrollbar-color: var(--control-border) transparent; }
 
-/* ---------- Layout: a sidebar from 56rem up, a top bar with a Menu button below ---------- */
+/* ---------- Layout: a sidebar from 56rem up; below that a slim top bar and a bar of three tabs
+   at the bottom of the screen (the owner's request, PR #10: no menu button on phones) ---------- */
 .app { min-height: 100vh; }
 .sidebar {
   background: var(--sidebar);
@@ -180,11 +181,7 @@ code, .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; f
 .logo-mark { flex: none; display: block; }
 .demo-tag { font-size: .75rem; font-weight: 700; padding: .1rem .5rem; border-radius: 999px;
             background: var(--note-yellow); color: var(--note-ink); border: 1px solid var(--note-edge-yellow); }
-.menu-button { margin-left: auto; background: none; border: 1px solid var(--control-border); color: var(--ink);
-               border-radius: var(--radius); width: 2.75rem; height: 2.75rem; display: grid; place-items: center; cursor: pointer; }
-.sidebar-menu { display: none; }
-.sidebar-menu.is-open { display: block; margin-top: .75rem; }
-.no-js .sidebar-menu, html:not(.js) .sidebar-menu { display: block; }
+.sidebar-menu { display: none; }  /* phones use the bottom bar instead */
 .side-links { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; }
 .side-links a { display: flex; align-items: center; gap: .65rem; padding: .55rem .75rem; border-radius: var(--radius);
                 color: var(--ink); text-decoration: none; font-weight: 600; border-left: 4px solid transparent; }
@@ -207,11 +204,34 @@ code, .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; f
   .app { display: grid; grid-template-columns: 15.5rem 1fr; }
   .sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; border-bottom: 0; border-right: 1px solid var(--rule);
              display: flex; flex-direction: column; padding: 1.1rem .85rem; }
-  .menu-button { display: none !important; }
-  .sidebar-menu, .sidebar-menu.is-open { display: flex; flex-direction: column; flex: 1; margin-top: 1.5rem; }
+  .sidebar-menu { display: flex; flex-direction: column; flex: 1; margin-top: 1.5rem; }
   .sidebar-menu nav { flex: 1; }
   .page { padding: 1.75rem 2.25rem 4rem; }
+  .bottom-nav { display: none; }
 }
+
+/* The bottom bar: Meetings, Action Items and Profile (your avatar; it opens Settings).
+   It stays above the iPhone's home bar (safe-area inset), and the page and the toasts leave room for it. */
+@media (max-width: 55.99rem) {
+  .sidebar { padding-top: max(.75rem, env(safe-area-inset-top)); }
+  .page { padding-bottom: calc(var(--bottom-nav) + 2rem); }
+}
+:root { --bottom-nav: calc(3.75rem + env(safe-area-inset-bottom)); }
+.bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--sidebar); border-top: 1px solid var(--rule);
+              box-shadow: 0 -2px 10px rgba(60, 48, 20, .08); padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.bottom-nav ul { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); max-width: 36rem; }
+.bottom-nav a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem;
+                min-height: 3.75rem; padding: .35rem .25rem; color: var(--muted); text-decoration: none; font-size: .75rem; font-weight: 700; }
+.bottom-nav a:hover { color: var(--ink); }
+/* Each icon sits in a pill; the page you are on has a soft blue pill and ink-coloured words. */
+.bottom-icon { display: grid; place-items: center; width: 3.5rem; height: 1.9rem; border-radius: 999px; }
+.bottom-nav a[aria-current="page"] { color: var(--ink); }
+.bottom-nav a[aria-current="page"] .bottom-icon { background: var(--accent-soft); color: var(--link); }
+.bottom-nav .avatar { width: 1.6rem; height: 1.6rem; font-size: .8rem; }
+.bottom-nav a:not([aria-current="page"]) .avatar { background: var(--surface-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--control-border); }
+.bottom-count { position: absolute; top: .2rem; left: calc(50% + .55rem); min-width: 1.25rem; padding: 0 .3rem; border-radius: 999px;
+                font-size: .6875rem; line-height: 1.25rem; text-align: center; background: var(--note-yellow); color: var(--note-ink);
+                border: 1px solid var(--note-edge-yellow); }
 
 /* ---------- Page heads ---------- */
 .back-link { display: inline-block; margin-bottom: .5rem; font-weight: 600; text-decoration: none; }
@@ -341,6 +361,7 @@ table.table { width: 100%; border-collapse: collapse; }
 
 /* ---------- Toasts ---------- */
 .toasts { position: fixed; right: 1rem; bottom: 1rem; display: grid; gap: .5rem; z-index: 60; max-width: min(26rem, calc(100vw - 2rem)); }
+@media (max-width: 55.99rem) { .toasts { bottom: calc(var(--bottom-nav) + .75rem); } }  /* above the bottom bar */
 .toast { display: flex; gap: .75rem; align-items: flex-start; margin: 0; padding: .75rem .9rem; border-radius: var(--radius);
          background: var(--surface); color: var(--ink); box-shadow: var(--shadow); border-left: 5px solid var(--ok); }
 .toast-error { border-left-color: var(--danger); }
@@ -368,7 +389,7 @@ table.table { width: 100%; border-collapse: collapse; }
 .or-line::before, .or-line::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
 
 @media print {
-  .sidebar, .toasts, .head-actions, .no-print { display: none !important; }
+  .sidebar, .bottom-nav, .toasts, .head-actions, .no-print { display: none !important; }
   body { background: #fff; }
   .app { display: block; }
 }

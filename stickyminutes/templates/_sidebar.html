@@ -2,6 +2,7 @@
 {% from "_macros.html" import avatar %}
 {% set page = request.endpoint or '' %}
 {% set section = page.split('.')[0] %}
+{% set open_count = open_actions(g.workspace) if open_actions is defined else 0 %}
 {# One menu entry. It shows only once its part of the app exists. #}
 {% macro link(endpoint, label, icon_name, here) %}
   {% if has_page(endpoint) %}
@@ -12,15 +13,12 @@
   <div class="sidebar-top">
     <a class="logo" href="{{ url_for('meetings.index') }}">{{ logo(34) }} <span>{{ APP_NAME }}</span></a>
     {% if g.user.is_demo %}<span class="demo-tag" title="A sample workspace, deleted after 24 hours.">Demo</span>{% endif %}
-    <button class="menu-button" type="button" data-menu-button aria-expanded="false" aria-controls="side-nav" aria-label="Menu" hidden>
-      {{ icon('menu', 22) }}
-    </button>
   </div>
   <div class="sidebar-menu" id="side-nav">
     <nav aria-label="Main">
       <ul class="side-links">
         {{ link('meetings.index', 'Meetings', 'meetings', section == 'meetings') }}
-        {% call link('actions.index', 'Action Items', 'actions', section == 'actions') %}{% set open_count = open_actions(g.workspace) if open_actions is defined else 0 %}{% if open_count %}<span class="count" title="Open action items">{{ open_count }}</span>{% endif %}{% endcall %}
+        {% call link('actions.index', 'Action Items', 'actions', section == 'actions') %}{% if open_count %}<span class="count" title="Open action items">{{ open_count }}</span>{% endif %}{% endcall %}
         {{ link('settings.page', 'Settings', 'settings', section in ('settings', 'lab')) }}
       </ul>
     </nav>
@@ -30,3 +28,12 @@
     </a>
   </div>
 </aside>
+{# Phones and small tablets (under 56rem): no menu button, but a bar fixed to the bottom of the screen
+   (the owner's request, PR #10). There are only three places to go; Settings is behind "Profile". #}
+<nav class="bottom-nav" aria-label="Main">
+  <ul>
+    {% if has_page('meetings.index') %}<li><a href="{{ url_for('meetings.index') }}"{% if section == 'meetings' %} aria-current="page"{% endif %}><span class="bottom-icon">{{ icon('meetings', 22) }}</span><span>Meetings</span></a></li>{% endif %}
+    {% if has_page('actions.index') %}<li><a href="{{ url_for('actions.index') }}"{% if section == 'actions' %} aria-current="page"{% endif %}><span class="bottom-icon">{{ icon('actions', 22) }}</span><span>Action Items</span>{% if open_count %}<b class="bottom-count" title="Open action items">{{ open_count }}</b>{% endif %}</a></li>{% endif %}
+    <li><a href="{{ url_for('settings.page') }}"{% if section in ('settings', 'lab') %} aria-current="page"{% endif %}><span class="bottom-icon">{{ avatar(g.user) }}</span><span>Profile</span></a></li>
+  </ul>
+</nav>
