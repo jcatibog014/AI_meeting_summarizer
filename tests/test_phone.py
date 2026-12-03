@@ -91,3 +91,13 @@ def test_the_bottom_bar_is_for_phones_only_and_never_hides_the_page():
     assert "env(safe-area-inset-bottom)" in CSS  # above the iPhone's home bar
     base = (Path(__file__).parent.parent / "stickyminutes" / "templates" / "base.html").read_text(encoding="utf-8")
     assert "viewport-fit=cover" in base
+
+
+def test_the_settings_buttons_keep_one_shape_whatever_the_page():
+    """The owner's report (PR #11): on AI & Models, Appearance dropped to its own line, because that longer page
+    has a scrollbar that made the row 15px narrower. Now the scrollbar's room is always kept, and under 48rem the
+    four buttons are a 2 x 2 grid or (from 36rem) one row of four, never "three and one"."""
+    assert re.search(r"^html \{[^}]*scrollbar-gutter: stable;", CSS, re.M)
+    phone = re.search(r"@media \(max-width: 47\.99rem\) \{\n  \.settings-nav ul \{ display: grid; grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \}", CSS)
+    row = re.search(r"@media \(min-width: 36rem\) and \(max-width: 47\.99rem\) \{\n  \.settings-nav ul \{ grid-template-columns: repeat\(4, auto\);", CSS)
+    assert phone and row
